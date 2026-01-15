@@ -1,7 +1,7 @@
-import {useForm} from "react-hook-form";
-import {z} from "zod";
-import {useAddProductMutation} from "@/state/products-api.ts";
-import {productSchema} from "@/schemas/productSchema.ts";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { useAddProductMutation } from "@/state/products-api.ts";
+import { productSchema } from "@/schemas/product-schema";
 
 type ProductFormData = z.infer<typeof productSchema>;
 
@@ -24,7 +24,7 @@ const ProductForm = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4 text-black"
+            className="max-w-md mx-auto space-y-4 text-black"
         >
             <div>
                 <label htmlFor="name" className="block font-semibold mb-1">
@@ -129,4 +129,4 @@ const ProductForm = () => {
     );
 };
 
-export {ProductForm};
+export { ProductForm };
